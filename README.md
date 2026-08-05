@@ -1,66 +1,38 @@
 # Find EverMind Skills
 
-An agent skill for discovering, evaluating, installing, and managing skills
-from the EverMind skill hub.
+An agent skill for finding, evaluating, and installing skills from the [EverMind skill hub](https://evermind.ai/).
 
-## Repository Layout
+## Install
+
+Install it in the current project:
+
+```bash
+npx skills add OiAnthony/find-evermind-skills -y
+```
+
+Or install it globally:
+
+```bash
+npx skills add OiAnthony/find-evermind-skills --global -y
+```
+
+## Use
+
+Ask your agent to find a skill for a specific task:
 
 ```text
-.
-├── skills/
-│   └── find-evermind-skills/
-│       ├── SKILL.md
-│       └── agents/
-│           └── openai.yaml
-├── README.md
-├── LICENSE
-└── ...
+Find and compare EverMind skills for React performance optimization.
 ```
 
-## Installation
+The agent will search the hub, inspect relevant candidates, compare quality and safety metadata, and return a short ranked list with install commands.
 
-Install `find-evermind-skills` into the current project:
-
-```bash
-npx @everme/cli skill install OiAnthony/find-evermind-skills -y
-```
-
-To install it globally:
-
-```bash
-npx @everme/cli skill install OiAnthony/find-evermind-skills --global -y
-```
+It will not install a recommended skill unless you explicitly ask it to.
 
 ## Requirements
 
-- Node.js with `npx`
-- Network access to the EverMind skill hub
+- Node.js 22.20 or later for `npx skills`
+- Network access to GitHub and the EverMind skill hub
 - An agent that supports the `SKILL.md` format
-
-## Usage
-
-Invoke the installed skill explicitly:
-
-```text
-Use $find-evermind-skills to find and evaluate a suitable skill for React performance.
-```
-
-The skill uses non-interactive, machine-readable CLI commands such as:
-
-```bash
-npx @everme/cli skill browse "react performance" --json --no-prompt
-npx @everme/cli skill info "<id-or-name>" --format json --no-prompt
-```
-
-Installing a recommended skill remains an explicit user decision.
-
-## Scope
-
-The skill contains instructions for an agent. It does not bundle, mirror, or
-endorse skills returned by the EverMind skill hub.
-
-For background on the hub's curation and evaluation model, see
-[Skill Hub: a measured foundation for community-powered agents](https://evermind.ai/blogs/skill-hub-a-measured-foundation-for-community-powered-agents).
 
 ## License
 
